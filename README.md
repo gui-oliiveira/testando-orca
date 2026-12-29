@@ -10,9 +10,10 @@ Abra `index.html` no navegador. Não precisa instalar nada nem iniciar um servid
 
 - Entrar no laboratório de ideias pelo botão inicial.
 - Escolher um clima para receber sugestões diferentes.
-- Sortear novas ideias e salvar as favoritas neste navegador.
-- Ativar o tema noturno.
+- Sortear novas ideias, salvar favoritas e acessá-las pelo botão de ideias salvas.
+- Escolher entre os temas claro, noite, lavanda, oceano e floresta; a escolha fica salva neste navegador.
 - Marcar missões rápidas e acompanhar o progresso.
+- Acompanhar os cinco projetos no horizonte, atualizando etapa, progresso e próximo passo.
 
 ## Arquivos
 

@@ -10,6 +10,7 @@
   <body>
     <main>
       <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+        <div class="welcome-theme-wrap"><label class="theme-picker"><span aria-hidden="true">◐</span><span class="visually-hidden">Escolher tema</span><select class="theme-select" aria-label="Escolher tema"><option value="light">Claro</option><option value="dark">Noite</option><option value="lavender">Lavanda</option><option value="ocean">Oceano</option><option value="forest">Floresta</option></select></label></div>
         <div class="welcome-card">
           <div class="welcome-mark" aria-hidden="true">✳</div>
           <p class="eyebrow">SEU ESPAÇO DE CRIAÇÃO</p>
@@ -26,8 +27,8 @@
         <header class="topbar">
           <a class="brand" href="#studio" aria-label="Seu Cantinho de Ideias, início"><span>✳</span> cantinho<span class="brand-light">.ideias</span></a>
           <div class="top-actions">
-            <span class="saved-count" aria-live="polite"><span aria-hidden="true">♥</span> <b id="saved-count">0</b> ideias salvas</span>
-            <button class="icon-button" id="theme-toggle" type="button" aria-label="Ativar tema noturno" title="Trocar tema">☾</button>
+            <button class="saved-count" id="saved-open" type="button" aria-haspopup="dialog"><span aria-hidden="true">♥</span> <b id="saved-count">0</b> ideias salvas <span class="saved-open-label">Ver</span></button>
+            <label class="theme-picker"><span aria-hidden="true">◐</span><span class="visually-hidden">Escolher tema</span><select class="theme-select" aria-label="Escolher tema"><option value="light">Claro</option><option value="dark">Noite</option><option value="lavender">Lavanda</option><option value="ocean">Oceano</option><option value="forest">Floresta</option></select></label>
           </div>
         </header>
 
@@ -44,6 +45,11 @@
               <div class="art-spark spark-a">✦</div><div class="art-spark spark-b">✧</div>
               <div class="bulb"><span>✳</span></div><div class="art-caption">ideias em<br />movimento</div>
             </div>
+          </section>
+
+          <section class="projects-section" id="projetos" aria-labelledby="projects-title">
+            <div class="section-heading projects-heading"><div><p class="eyebrow">NOSSO MAPA DE VOO</p><h2 id="projects-title">Projetos no horizonte</h2></div><p class="helper">Ideias vivas, passos pequenos, progresso de verdade.</p></div>
+            <div class="project-grid" id="project-grid"></div>
           </section>
 
           <section class="mood-section" aria-labelledby="mood-title">
@@ -73,6 +79,26 @@
           <footer class="footer"><span>Feito de curiosidade <span aria-hidden="true">✳</span></span><button id="back-button" type="button">Voltar ao começo ↑</button></footer>
         </div>
       </section>
+      <dialog class="saved-dialog" id="saved-dialog" aria-labelledby="saved-title">
+        <div class="saved-dialog-head"><div><p class="eyebrow">GUARDADAS PARA DEPOIS</p><h2 id="saved-title">Suas ideias salvas</h2></div><button class="dialog-close" id="saved-close" type="button" aria-label="Fechar ideias salvas">×</button></div>
+        <p class="saved-description">Um cantinho para reencontrar as ideias que chamaram sua atenção.</p>
+        <div class="saved-list" id="saved-list"></div>
+      </dialog>
+      <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+        <form id="project-form">
+          <div class="saved-dialog-head"><div><p class="eyebrow">ACOMPANHAMENTO DO PROJETO</p><h2 id="project-dialog-title">Projeto</h2></div><button class="dialog-close" id="project-close" type="button" aria-label="Fechar acompanhamento">×</button></div>
+          <p class="project-dialog-description" id="project-dialog-description"></p>
+          <label class="field-label" for="project-status">Em que etapa está?</label>
+          <select class="project-field" id="project-status" name="status">
+            <option value="idea">Ideia</option><option value="exploring">Explorando</option><option value="building">Construindo</option><option value="paused">Em pausa</option><option value="launched">Lançado</option>
+          </select>
+          <label class="field-label progress-field-label" for="project-progress">Progresso <span id="project-progress-value">0%</span></label>
+          <input class="project-range" id="project-progress" name="progress" type="range" min="0" max="100" step="5" value="0" />
+          <label class="field-label" for="project-next-step">Próximo passo</label>
+          <textarea class="project-field project-next-step" id="project-next-step" name="nextStep" rows="3" maxlength="220" placeholder="Ex.: conversar com três pessoas que usariam isso"></textarea>
+          <button class="primary-button project-save" type="submit">Salvar acompanhamento <span aria-hidden="true">✓</span></button>
+        </form>
+      </dialog>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </main>
     <script src="script.js"></script>
